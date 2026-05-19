@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-center mb-4">Пейзажи Марса</h2>
+
+{% if images %}
+<div id="marsCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        {% for image in images %}
+        <button
+            type="button"
+            data-bs-target="#marsCarousel"
+            data-bs-slide-to="{{ loop.index0 }}"
+            {% if loop.first %}class="active" aria-current="true"{% endif %}
+            aria-label="Слайд {{ loop.index }}"
+        ></button>
+        {% endfor %}
+    </div>
+    <div class="carousel-inner">
+        {% for image in images %}
+        <div class="carousel-item{% if loop.first %} active{% endif %}">
+            <img
+                src="{{ url_for('static', filename='img/' + image) }}"
+                class="d-block w-100 carousel-image"
+                alt="Пейзаж Марса {{ loop.index }}"
+            >
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% else %}
+<p class="text-center text-muted mb-4">Пока нет изображений. Загрузите первую картинку.</p>
+{% endif %}
+
+<div class="upload-form border rounded p-4">
+    <p class="mb-3">Добавить картинку</p>
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <input
+                class="form-control"
+                type="file"
+                name="file"
+                accept="image/*"
+                required
+            >
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+</div>
+{% endblock %}

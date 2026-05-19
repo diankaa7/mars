@@ -1,0 +1,19 @@
+body {
+    background-color: #fff;
+}
+
+.carousel-image {
+    max-height: 480px;
+    object-fit: cover;
+}
+
+.upload-form {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.carousel-indicators [data-bs-target] {
+    width: 2rem;
+    height: 0.25rem;
+    border-radius: 0;
+}
